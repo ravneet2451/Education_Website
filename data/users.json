@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "name": "Admin",
+    "email": "admin@edulearn.com",
+    "password": "8d82367b8c1f1309f127966d6aaa8b56:882a36438a9e14743ec9a606e33e46f5",
+    "role": "admin",
+    "createdAt": "2026-03-06T16:00:10.869Z"
+  },
+  {
+    "id": 2,
+    "name": "abc",
+    "email": "abc1232@gmail.com",
+    "password": "747e3019bacb35600c8fe7e6325e70a5:ebd7ae50b64cf55e076bcdc164be729c",
+    "role": "student",
+    "createdAt": "2026-03-06T16:28:55.325Z"
+  }
+]

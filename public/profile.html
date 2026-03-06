@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - EduLearn</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .profile-container {
+            max-width: 800px;
+            margin: 60px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #eee;
+        }
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+        }
+        .profile-info h1 {
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+        .profile-info p {
+            color: #666;
+        }
+        .role-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            text-transform: capitalize;
+            margin-top: 10px;
+        }
+        .profile-section {
+            margin-bottom: 30px;
+        }
+        .profile-section h2 {
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .enrolled-course {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .enrolled-course h3 {
+            font-size: 16px;
+            color: var(--dark-color);
+        }
+        .enrolled-course p {
+            font-size: 14px;
+            color: #666;
+        }
+        .btn-logout {
+            padding: 12px 24px;
+            background: var(--danger-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        .btn-logout:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="/">EduLearn</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/courses">Courses</a></li>
+                <li><a href="/profile">Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Profile Section -->
+    <section class="profile-section-page">
+        <div class="container">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="avatar">?</div>
+                    <div class="profile-info">
+                        <h1 id="user-name">Loading...</h1>
+                        <p id="user-email">...</p>
+                        <span class="role-badge" id="user-role">...</span>
+                    </div>
+                </div>
+                
+                <div class="profile-section">
+                    <h2>My Enrolled Courses</h2>
+                    <div id="enrolled-courses">
+                        <p>Loading courses...</p>
+                    </div>
+                </div>
+                
+                <div class="profile-section">
+                    <button class="btn-logout" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 EduLearn. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Check if user is logged in
+        const sessionId = localStorage.getItem('sessionId');
+        if (!sessionId) {
+            window.location.href = '/login';
+        }
+        
+        // Load user profile
+        async function loadProfile() {
+            try {
+                const response = await fetch('/api/auth/me', {
+                    headers: {
+                        'Authorization': sessionId
+                    }
+                });
+                
+                if (!response.ok) {
+                    window.location.href = '/login';
+                    return;
+                }
+                
+                const data = await response.json();
+                const user = data.user;
+                
+                // Update UI
+                document.getElementById('user-name').textContent = user.name;
+                document.getElementById('user-email').textContent = user.email;
+                document.getElementById('user-role').textContent = user.role;
+                document.getElementById('avatar').textContent = user.name.charAt(0).toUpperCase();
+                
+                // Load enrolled courses
+                loadEnrolledCourses();
+            } catch (error) {
+                console.error('Error loading profile:', error);
+            }
+        }
+        
+        // Load enrolled courses
+        async function loadEnrolledCourses() {
+            try {
+                const response = await fetch('/api/enrollments');
+                const enrollments = await response.json();
+                
+                const user = JSON.parse(localStorage.getItem('user'));
+                const userEnrollments = enrollments.filter(e => e.studentEmail === user.email);
+                
+                const coursesResponse = await fetch('/api/courses');
+                const courses = await coursesResponse.json();
+                
+                const container = document.getElementById('enrolled-courses');
+                
+                if (userEnrollments.length === 0) {
+                    container.innerHTML = '<p>You haven\'t enrolled in any courses yet. <a href="/courses">Browse courses</a></p>';
+                    return;
+                }
+                
+                container.innerHTML = userEnrollments.map(enrollment => {
+                    const course = courses.find(c => c.id === enrollment.courseId);
+                    return `
+                        <div class="enrolled-course">
+                            <div>
+                                <h3>${course ? course.title : 'Unknown Course'}</h3>
+                                <p>Enrolled on: ${enrollment.enrollmentDate}</p>
+                            </div>
+                            <a href="/course-detail.html?id=${enrollment.courseId}" class="btn btn-secondary">View Course</a>
+                        </div>
+                    `;
+                }).join('');
+            } catch (error) {
+                console.error('Error loading courses:', error);
+            }
+        }
+        
+        // Logout function
+        function logout() {
+            fetch('/api/auth/logout', {
+                method: 'POST',
+                headers: {
+                    'Authorization': sessionId
+                }
+            });
+            localStorage.removeItem('sessionId');
+            localStorage.removeItem('user');
+            window.location.href = '/';
+        }
+        
+        // Load profile on page load
+        loadProfile();
+    </script>
+</body>
+</html>

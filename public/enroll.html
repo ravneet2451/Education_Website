@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enroll - EduLearn</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="/">EduLearn</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/courses">Courses</a></li>
+                <li><a href="/admin">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Enrollment Section -->
+    <section class="enroll-section">
+        <div class="container">
+            <h1>Enroll in a Course</h1>
+            
+            <div id="enroll-form-container">
+                <!-- Course selection or enrollment form will be loaded here -->
+                <div class="loading">Loading...</div>
+            </div>
+
+            <!-- Success Message (hidden by default) -->
+            <div id="success-message" class="success-message" style="display: none;">
+                <h2>Enrollment Successful!</h2>
+                <p>Thank you for enrolling. You will receive a confirmation email shortly.</p>
+                <a href="/courses" class="btn btn-primary">Browse More Courses</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 EduLearn. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script>
+        // Get course ID from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const courseId = urlParams.get('courseId');
+        
+        // Load enrollment form on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadEnrollmentForm(courseId);
+        });
+    </script>
+</body>
+</html>

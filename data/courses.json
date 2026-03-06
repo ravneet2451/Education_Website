@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "title": "Introduction to Web Development",
+    "description": "Learn the fundamentals of web development including HTML, CSS, and JavaScript. Perfect for beginners who want to start their journey in web development.",
+    "instructor": "John Smith",
+    "duration": "8 weeks",
+    "price": 99.99,
+    "level": "Beginner",
+    "image": "https://via.placeholder.com/300x200?text=Web+Dev",
+    "featured": true
+  },
+  {
+    "id": 2,
+    "title": "Python Programming Masterclass",
+    "description": "Master Python programming from scratch. Learn about data structures, algorithms, and build real-world projects.",
+    "instructor": "Sarah Johnson",
+    "duration": "12 weeks",
+    "price": 149.99,
+    "level": "Intermediate",
+    "image": "https://via.placeholder.com/300x200?text=Python",
+    "featured": true
+  },
+  {
+    "id": 3,
+    "title": "Data Science with R",
+    "description": "Dive into data science using R programming. Learn statistical analysis, data visualization, and machine learning basics.",
+    "instructor": "Michael Chen",
+    "duration": "10 weeks",
+    "price": 129.99,
+    "level": "Intermediate",
+    "image": "https://via.placeholder.com/300x200?text=Data+Science",
+    "featured": false
+  },
+  {
+    "id": 4,
+    "title": "Mobile App Development with React Native",
+    "description": "Build cross-platform mobile apps using React Native. Create iOS and Android applications with a single codebase.",
+    "instructor": "Emily Davis",
+    "duration": "14 weeks",
+    "price": 179.99,
+    "level": "Advanced",
+    "image": "https://via.placeholder.com/300x200?text=React+Native",
+    "featured": true
+  },
+  {
+    "id": 5,
+    "title": "Digital Marketing Fundamentals",
+    "description": "Learn the basics of digital marketing including SEO, social media marketing, and content marketing strategies.",
+    "instructor": "Alex Turner",
+    "duration": "6 weeks",
+    "price": 79.99,
+    "level": "Beginner",
+    "image": "https://via.placeholder.com/300x200?text=Marketing",
+    "featured": false
+  },
+  {
+    "id": 6,
+    "title": "Machine Learning A-Z",
+    "description": "Comprehensive machine learning course covering supervised and unsupervised learning, neural networks, and AI projects.",
+    "instructor": "Dr. Robert Williams",
+    "duration": "16 weeks",
+    "price": 199.99,
+    "level": "Advanced",
+    "image": "https://via.placeholder.com/300x200?text=ML+AI",
+    "featured": true
+  }
+]
